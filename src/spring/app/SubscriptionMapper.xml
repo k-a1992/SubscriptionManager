@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="spring.app.SubscriptionDao">
+
+	<select id="selectAll" resultType="spring.app.SubscriptionDto">
+		SELECT
+		id,
+		service_name,
+		price,
+		billing_date
+		FROM subscriptions
+	</select>
+
+	<insert id="insert" parameterType="spring.app.SubscriptionDto">
+		INSERT INTO subscriptions
+		(service_name, price, billing_date)
+		VALUES (#{service_name}, #{price},
+		#{billing_date})
+	</insert>
+
+	<delete id="delete">
+		DELETE FROM subscriptions WHERE id = #{id}
+	</delete>
+
+	<select id="selectById" resultType="spring.app.SubscriptionDto">
+		SELECT * FROM subscriptions WHERE id = #{id}
+	</select>
+
+	<update id="update" parameterType="spring.app.SubscriptionDto">
+		UPDATE subscriptions
+		SET service_name = #{service_name},
+		price = #{price},
+		billing_date = #{billing_date}
+		WHERE id = #{id}
+	</update>
+
+</mapper>
