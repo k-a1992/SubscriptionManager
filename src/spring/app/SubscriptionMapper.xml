@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
+<!-- SubscriptionDaoに対応するMyBatis Mapperファイル。 サブスクリプション情報のCRUD処理を定義する。 -->
 <mapper namespace="spring.app.SubscriptionDao">
 
+	<!-- 全件取得 -->
 	<select id="selectAll" resultType="spring.app.SubscriptionDto">
 		SELECT
 		id,
@@ -12,6 +14,7 @@
 		FROM subscriptions
 	</select>
 
+	<!-- 新規登録 -->
 	<insert id="insert" parameterType="spring.app.SubscriptionDto">
 		INSERT INTO subscriptions
 		(service_name, price, billing_date)
@@ -19,19 +22,25 @@
 		#{billing_date})
 	</insert>
 
+	<!-- ID指定で削除 -->
 	<delete id="delete">
 		DELETE FROM subscriptions WHERE id = #{id}
 	</delete>
 
+	<!-- ID指定で1件取得 -->
 	<select id="selectById" resultType="spring.app.SubscriptionDto">
-		SELECT * FROM subscriptions WHERE id = #{id}
+		SELECT * FROM subscriptions
+		WHERE id = #{id}
 	</select>
 
+	<!-- 更新処理 -->
 	<update id="update" parameterType="spring.app.SubscriptionDto">
 		UPDATE subscriptions
-		SET service_name = #{service_name},
+		SET
+		service_name = #{service_name},
 		price = #{price},
-		billing_date = #{billing_date}
+		billing_date =
+		#{billing_date}
 		WHERE id = #{id}
 	</update>
 
