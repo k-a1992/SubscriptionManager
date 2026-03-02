@@ -30,7 +30,7 @@ public class SubscriptionController {
 			}
 		}
 
-		// 3. 取得したリストを渡す
+		// 3. 取得したリストを渡す。
 		model.addAttribute("list", list);
 
 		// 4. 計算した合計金額を "totalPrice" という名前で渡す
